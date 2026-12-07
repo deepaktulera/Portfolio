@@ -1,52 +1,56 @@
-const ProjectList = ({ projects, onDelete , onEdit}) => {
+const ProjectList = ({ projects, onDelete, onEdit }) => {
   if (!projects.length)
     return (
-      <div className="md:col-span-2">
-        <h2 className="text-2xl font-bold mb-6">Projects</h2>
+      <div className="text-left">
+        <h2 className="text-xl font-bold mb-4 text-white">
+          MongoDB Projects (0)
+        </h2>
 
-        <div className="border border-dashed border-zinc-700 rounded-xl p-8 text-center text-zinc-400">
-          No Projects Found
+        <div className="border border-dashed border-zinc-800 rounded-2xl p-8 text-center text-zinc-400">
+          No projects found in MongoDB. Use the form or click &quot;Sync Default
+          Data&quot; to populate your projects.
         </div>
       </div>
     );
 
   return (
-    <div className="dark:bg-black dark:text-white md:col-span-2">
-      <h2 className="text-2xl font-bold mb-6">Projects</h2>
+    <div className="text-left">
+      <h2 className="text-xl font-bold mb-4 text-white">
+        MongoDB Projects ({projects.length})
+      </h2>
 
-      <div className="space-y-5">
+      <div className="space-y-4">
         {projects.map((project) => (
           <div
             key={project._id}
-            className="
-              border border-zinc-800
-              rounded-xl
-              p-5 sm:p-6
-              hover:border-indigo-500
-              transition
-              flex
-              flex-col
-              md:flex-row
-              md:justify-between
-              md:items-start
-              gap-5
-            "
+            className="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-5 hover:border-indigo-500/50 transition flex flex-col md:flex-row md:justify-between md:items-start gap-4"
           >
             {/* Project Info */}
-            <div className="flex-1">
-              <h3 className="text-xl font-bold break-words">
+            <div className="flex-1 min-w-0">
+              <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                <span className="text-xs font-mono px-2.5 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+                  {project.category || "Full Stack"}
+                </span>
+                {project.statusBadge && (
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300">
+                    {project.statusBadge}
+                  </span>
+                )}
+              </div>
+
+              <h3 className="text-lg font-bold text-white break-words">
                 {project.title}
               </h3>
 
-              <p className="text-zinc-400 mt-2 leading-7">
+              <p className="text-zinc-400 text-sm mt-1.5 leading-relaxed">
                 {project.description}
               </p>
 
-              <div className="flex flex-wrap gap-2 mt-4">
+              <div className="flex flex-wrap gap-1.5 mt-3">
                 {project.tags?.map((tag) => (
                   <span
                     key={tag}
-                    className="bg-indigo-600 px-3 py-1 rounded-full text-sm"
+                    className="bg-zinc-950 border border-zinc-800 text-zinc-300 px-2.5 py-0.5 rounded-md text-xs font-mono"
                   >
                     {tag}
                   </span>
@@ -54,39 +58,23 @@ const ProjectList = ({ projects, onDelete , onEdit}) => {
               </div>
             </div>
 
-            {/* Delete Button */}
-            <button
-              onClick={() => onDelete(project._id)}
-              className="
-                bg-red-600
-                hover:bg-red-500
-                transition
-                rounded-lg
-                px-5
-                py-2
-                w-full
-                md:w-auto
-                md:self-start
-              "
-            >
-              Delete
-            </button>
-            <button
-              onClick={() => onEdit(project._id)}
-              className="
-                bg-blue-600
-                hover:bg-blue-500
-                transition
-                rounded-lg
-                px-5
-                py-2
-                w-full
-                md:w-auto
-                md:self-start
-              "
-            >
-              Edit
-            </button>
+            {/* Action Buttons */}
+            <div className="flex md:flex-col gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => onEdit(project._id)}
+                className="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition rounded-xl px-4 py-2"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                onClick={() => onDelete(project._id)}
+                className="bg-red-600/90 hover:bg-red-500 text-white text-sm font-medium transition rounded-xl px-4 py-2"
+              >
+                Delete
+              </button>
+            </div>
           </div>
         ))}
       </div>

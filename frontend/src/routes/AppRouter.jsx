@@ -1,15 +1,17 @@
 import { createBrowserRouter } from "react-router-dom";
 
 import MainLayout from "../layout/MainLayout";
-
-import NotFound from "../pages/NotFound";
-import AdminDashboard from "../pages/AdminDashboard"
 import AdminLayout from "../layout/AdminLayout";
-import Hero from "../pages/Hero";
+import Home from "../pages/Home";
 import About from "../pages/About";
 import Skills from "../pages/Skills";
+import Experience from "../pages/Experience";
+import Education from "../pages/Education";
+import Projects from "../pages/Projects";
+import Certifications from "../pages/Certifications";
 import Contact from "../pages/Contact";
-import Project from "../pages/Projects";
+import AdminDashboard from "../pages/AdminDashboard";
+import NotFound from "../pages/NotFound";
 
 const AppRoutes = createBrowserRouter([
   {
@@ -17,7 +19,7 @@ const AppRoutes = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: <Hero />,
+        element: <Home />,
       },
       {
         path: "/about",
@@ -25,11 +27,23 @@ const AppRoutes = createBrowserRouter([
       },
       {
         path: "/skills",
-        element: <Skills/>,
+        element: <Skills />,
+      },
+      {
+        path: "/experience",
+        element: <Experience />,
+      },
+      {
+        path: "/education",
+        element: <Education />,
       },
       {
         path: "/projects",
-        element: <Project />,
+        element: <Projects />,
+      },
+      {
+        path: "/certifications",
+        element: <Certifications />,
       },
       {
         path: "/contact",
@@ -37,7 +51,6 @@ const AppRoutes = createBrowserRouter([
       },
     ],
   },
-
   {
     path: "/admin",
     element: <AdminLayout />,
@@ -48,7 +61,6 @@ const AppRoutes = createBrowserRouter([
       },
     ],
   },
-
   {
     path: "*",
     element: <NotFound />,

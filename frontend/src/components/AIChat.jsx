@@ -5,13 +5,13 @@ import { sendAIMessage } from "../services/aiService";
 const initialMessage = {
   role: "assistant",
   content:
-    "Hi! I'm Deepak's portfolio AI assistant. Ask me about his skills, projects, experience listed on this portfolio, or how to get in touch.",
+    "Hi! I'm Deepak's portfolio AI assistant. Ask me about his MERN stack skills, projects like CareerFlow AI or YouTube Clone, education (BCA & MCA), experience, or contact details.",
 };
 
 const suggestions = [
-  "What skills does Deepak have?",
-  "Tell me about his projects",
-  "What technologies does he use?",
+  "Tell me about CareerFlow AI",
+  "What is Deepak's education & background?",
+  "Which MERN stack projects has he built?",
 ];
 
 export default function AIChat() {
@@ -56,7 +56,7 @@ export default function AIChat() {
     } catch (error) {
       const message =
         error.response?.data?.message ||
-        "I couldn't connect to the AI assistant right now. Please try again.";
+        "I couldn't connect to the AI assistant right now. Please make sure the backend server is running or reach out at deepakstulera003@gmail.com.";
 
       setMessages((current) => [
         ...current,
@@ -82,7 +82,7 @@ export default function AIChat() {
   return (
     <>
       {open && (
-        <div className="fixed bottom-24 right-4 sm:right-6 z-[60] w-[calc(100vw-2rem)] sm:w-[390px] h-[min(650px,calc(100vh-7rem))] overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl shadow-indigo-950/40 flex flex-col">
+        <div className="fixed bottom-24 right-4 sm:right-6 z-[60] w-[calc(100vw-2rem)] sm:w-[390px] h-[min(620px,calc(100vh-7rem))] overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl shadow-indigo-950/40 flex flex-col">
           <div className="flex items-center justify-between px-4 py-4 border-b border-zinc-800 bg-zinc-900/95">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center">
@@ -90,12 +90,13 @@ export default function AIChat() {
               </div>
               <div>
                 <h3 className="font-semibold text-white">Portfolio AI</h3>
-                <p className="text-xs text-zinc-500">Ask about Deepak</p>
+                <p className="text-xs text-zinc-500">Ask about Deepak Singh</p>
               </div>
             </div>
 
             <div className="flex items-center gap-1">
               <button
+                type="button"
                 onClick={resetChat}
                 aria-label="Reset chat"
                 className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
@@ -103,6 +104,7 @@ export default function AIChat() {
                 <RotateCcw size={17} />
               </button>
               <button
+                type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close AI assistant"
                 className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
@@ -150,6 +152,7 @@ export default function AIChat() {
                 {suggestions.map((suggestion) => (
                   <button
                     key={suggestion}
+                    type="button"
                     onClick={() => handleSend(suggestion)}
                     className="block w-full text-left text-sm px-3 py-2.5 rounded-xl border border-zinc-800 text-zinc-300 hover:border-indigo-500 hover:text-white hover:bg-zinc-900 transition"
                   >
@@ -187,6 +190,7 @@ export default function AIChat() {
                 className="min-h-11 max-h-28 flex-1 resize-none bg-transparent px-3 py-3 text-sm text-white placeholder:text-zinc-600 outline-none"
               />
               <button
+                type="button"
                 onClick={() => handleSend()}
                 disabled={!input.trim() || loading}
                 aria-label="Send message"
@@ -196,20 +200,21 @@ export default function AIChat() {
               </button>
             </div>
             <p className="text-[10px] text-zinc-600 mt-2 text-center">
-              AI responses are based on information available on this portfolio.
+              AI responses are grounded strictly in Deepak&apos;s portfolio data.
             </p>
           </div>
         </div>
       )}
 
       <button
+        type="button"
         onClick={() => setOpen((value) => !value)}
         aria-label={open ? "Close portfolio AI" : "Open portfolio AI"}
         className="fixed bottom-5 right-4 sm:right-6 z-[60] h-14 w-14 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-xl shadow-indigo-900/30 flex items-center justify-center transition-all hover:scale-105"
       >
         {open ? <X size={24} /> : <Bot size={25} />}
         {!open && (
-          <span className="absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full bg-cyan-400 border-2 border-black" />
+          <span className="absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full bg-cyan-400 border-2 border-zinc-950" />
         )}
       </button>
     </>

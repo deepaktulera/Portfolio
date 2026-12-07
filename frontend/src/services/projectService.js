@@ -15,6 +15,10 @@ export const addProject = (data) =>
   // Send POST request with video details
   api.post("/projects/", data);
 
+export const updateProject = (id, project) => {
+  return api.patch(`/projects/${id}`, project);
+};
+
 // Delete a video using its ID
 export const deleteProject = (id) =>
   // Send DELETE request to remove the video

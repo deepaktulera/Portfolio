@@ -7,12 +7,34 @@ const projectSchema = new mongoose.Schema(
             required: true,
             trim: true,
         },
+        category: {
+            type: String,
+            trim: true,
+            default: "Full Stack MERN Application",
+        },
+        statusBadge: {
+            type: String,
+            trim: true,
+            default: "Implemented",
+        },
         description: {
             type: String,
             required: true,
             trim: true,
         },
         tags: [
+            {
+                type: String,
+                trim: true,
+            },
+        ],
+        features: [
+            {
+                type: String,
+                trim: true,
+            },
+        ],
+        plannedFeatures: [
             {
                 type: String,
                 trim: true,
@@ -25,6 +47,14 @@ const projectSchema = new mongoose.Schema(
         liveLink: {
             type: String,
             default: "",
+        },
+        featured: {
+            type: Boolean,
+            default: true,
+        },
+        order: {
+            type: Number,
+            default: 0,
         },
     },
     {

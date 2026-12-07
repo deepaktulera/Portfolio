@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowLeft, Shield } from "lucide-react";
 
 const AdminLogin = ({ onLogin }) => {
-
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
@@ -11,35 +12,66 @@ const AdminLogin = ({ onLogin }) => {
   };
 
   return (
-    <div className="dark:bg-black dark:text-white max-w-md mx-auto mt-20 p-8 border rounded-xl">
+    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex items-center justify-center px-4">
+      <div className="w-full max-w-md p-8 rounded-2xl bg-zinc-900/80 border border-zinc-800 shadow-2xl">
+        <div className="flex items-center gap-3 mb-6">
+          <div className="p-2.5 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400">
+            <Shield size={22} />
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold text-white">Admin CMS Login</h2>
+            <p className="text-xs text-zinc-400">
+              Manage MongoDB portfolio data &amp; projects
+            </p>
+          </div>
+        </div>
 
-      <h2 className="text-3xl font-bold mb-8">
-        Admin Login
-      </h2>
+        <form onSubmit={submit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-mono uppercase text-zinc-400 mb-1.5">
+              Username
+            </label>
+            <input
+              placeholder="Enter admin username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              required
+              className="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-indigo-500 outline-none text-sm"
+            />
+          </div>
 
-      <form onSubmit={submit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-mono uppercase text-zinc-400 mb-1.5">
+              Password
+            </label>
+            <input
+              type="password"
+              placeholder="Enter admin password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-indigo-500 outline-none text-sm"
+            />
+          </div>
 
-        <input
-          placeholder="Username"
-          value={username}
-          onChange={(e)=>setUsername(e.target.value)}
-          className="w-full p-3 rounded border"
-        />
+          <button
+            type="submit"
+            className="w-full py-3 bg-indigo-600 hover:bg-indigo-500 rounded-xl font-semibold text-white transition"
+          >
+            Login to Dashboard
+          </button>
+        </form>
 
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e)=>setPassword(e.target.value)}
-          className="w-full p-3 rounded border"
-        />
-
-        <button className="w-full py-3 bg-indigo-600 rounded">
-          Login
-        </button>
-
-      </form>
-
+        <div className="mt-6 pt-4 border-t border-zinc-800 text-center">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-indigo-400 transition"
+          >
+            <ArrowLeft size={14} />
+            Back to Portfolio
+          </Link>
+        </div>
+      </div>
     </div>
   );
 };
