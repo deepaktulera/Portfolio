@@ -29,10 +29,10 @@ export default function Home() {
       <Hero />
       <About />
       <Skills />
-      <Experience />
       <Education />
       <Projects />
       <Certifications />
+      <Experience />
       <Contact />
     </>
   );
